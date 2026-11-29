@@ -21,6 +21,10 @@ class Book extends Model
         'description',
     ];
 
+    protected $casts = [
+        'published_date' => 'datetime',
+    ];
+
     /** 書籍が属するお気に入り登録ユーザーを取得する */
     public function favoriteUsers(): BelongsToMany
     {
