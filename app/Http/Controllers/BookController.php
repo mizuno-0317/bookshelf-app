@@ -9,7 +9,7 @@ use App\Models\Genre;
 class BookController extends Controller
 {
     /**
-     * 書籍一覧表示（認証なし）
+     * 書籍一覧表示
      */
     public function index()
     {
@@ -39,8 +39,8 @@ class BookController extends Controller
         $validated = $request->validated();
 
         // ジャンルIDを取得し、データから除外する
-        $genreIds = $validated['genres'];
-        unset($validated['genres']);
+        $genreIds = $validated['genre_ids'];
+        unset($validated['genre_ids']);
 
         // ログインユーザーを紐づけて、書籍を登録する
         $book = $request->user()->books()->create($validated);

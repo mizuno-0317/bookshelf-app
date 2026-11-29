@@ -30,7 +30,7 @@ class UpdateBookRequest extends FormRequest
                 'required',
                 'string',
                 'regex:/^[0-9]{13}$/',
-                Rule::unique('books', 'isbn')->ignore($this->rote('book')),
+                Rule::unique('books', 'isbn')->ignore($this->route('book')),
             ],
             'genre_ids' => 'required|array',
             'genre_ids.*' => 'integer|exists:genres,id',
