@@ -52,7 +52,7 @@ class User extends Authenticatable
     }
 
     /** ユーザーが持つお気に入り書籍の取得 */
-    public function favorites(): BelongsToMany
+    public function favoriteBooks(): BelongsToMany
     {
         return $this->belongsToMany(Book::class, 'favorites');
     }

@@ -20,7 +20,7 @@ class FavoriteSeeder extends Seeder
 
             $favoriteBooks = $books->random(rand(3, 5));
 
-            $user->favorites()->syncWithoutDetaching(
+            $user->favoriteBooks()->syncWithoutDetaching(
                 $favoriteBooks->pluck('id')->all()
             );
         }

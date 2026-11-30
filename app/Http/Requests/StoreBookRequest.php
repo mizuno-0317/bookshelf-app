@@ -24,8 +24,8 @@ class StoreBookRequest extends FormRequest
             'description' => 'nullable|string',
             'image_url' => 'nullable|url|max:255',
             'isbn' => 'required|string|regex:/^[0-9]{13}$/|unique:books,isbn',
-            'genre_ids' => 'required|array',
-            'genre_ids.*' => 'integer|exists:genres,id',
+            'genres' => 'required|array',
+            'genres.*' => 'integer|exists:genres,id',
         ];
     }
 

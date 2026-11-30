@@ -70,8 +70,8 @@ class BookController extends Controller
         $validated = $request->validated();
 
         // ジャンルIDを取得し、データから除外する
-        $genreIds = $validated['genre_ids'];
-        unset($validated['genre_ids']);
+        $genreIds = $validated['genres'];
+        unset($validated['genres']);
 
         // ログインユーザーを紐づけて、書籍を登録する
         $book = $user->books()->create($validated);
@@ -95,7 +95,7 @@ class BookController extends Controller
         $validated = $request->validated();
 
         $genreIds = $validated['genre_ids'];
-        unset($validated['genre_ids']);
+        unset($validated['genres']);
 
         $book->update($validated);
         $book->genres()->sync($genreIds);

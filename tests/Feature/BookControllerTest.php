@@ -206,10 +206,261 @@ class BookControllerTest extends TestCase
         }
     }
 
+    /** @test */
+    public function ユーザーは自身で登録した書籍については正しい入力で書籍を更新できる(): void
+    {
+        // Arrange
+        $this->seed();
+        $user = User::first();
+        $genre = Genre::first();
+
+        $book = Book::create([
+            'user_id' => $user->id,
+            'title' => 'テスト書籍',
+            'author' => 'テスト著者',
+            'published_date' => '2026-11-11',
+            'isbn' => '9999888877711',
+            'description' => 'テストの説明',
+        ]);
+
+        $book->genres()->attach($genre->id);
+
+        $data = [
+            'title' => '更新書籍',
+            'author' => '更新著者',
+            'published_date' => '2026-1-10',
+            'isbn' => '2222333344445',
+            'genres' => [$genre->id],
+            'description' => '更新説明',
+        ];
+
+        // Act
+        $response = $this->actingAs($user)->put(route('books.update', $book), $data);
+
+        // Assert
+        $book = Book::where('isbn', '2222333344445')->firstOrFail();
+        $response->assertRedirect(route('books.show', $book));
+        $this->assertDatabaseHas('books', [
+            'title' => '更新書籍',
+            'author' => '更新著者',
+            'published_date' => '2026-1-10',
+            'isbn' => '2222333344445',
+            'description' => '更新説明',
+        ]);
+
+        $this->assertDatabaseHas('book_genre', [
+            'book_id' => $book->id,
+            'genre_id' => $genre->id,
+        ]);
+
+    }
+
+    /** @test */
+    public function ユーザーは自身で登録した書籍以外は更新できない(): void
+    {
+        // Arrange
+        $this->seed();
+        $user1 = User::first();
+        $user2 = User::create([
+            'name' => 'テストユーザー',
+            'email' => 'test@example.com',
+            'password' => bcrypt('password'),
+        ]);
+
+        $genre = Genre::first();
+
+        $book = Book::create([
+            'user_id' => $user1->id,
+            'title' => 'テスト書籍',
+            'author' => 'テスト著者',
+            'published_date' => '2026-11-11',
+            'isbn' => '9999888877711',
+            'description' => 'テストの説明',
+        ]);
+        $book->genres()->attach($genre->id);
+
+        $data = [
+            'title' => '更新書籍',
+            'author' => '更新著者',
+            'published_date' => '2026-1-10',
+            'isbn' => '2222333344445',
+            'genres' => [$genre->id],
+            'description' => '更新説明',
+        ];
+
+        // Act
+        $response = $this->actingAs($user2)->put(route('books.update', $book), $data);
+
+        // Assert
+        $this->assertDatabaseMissing('books', [
+            'title' => '更新書籍',
+            'author' => '更新著者',
+            'published_date' => '2026-1-10',
+            'isbn' => '2222333344445',
+            'description' => '更新説明',
+        ]);
+
+        $this->assertDatabaseHas('books', [
+            'user_id' => $user1->id,
+            'title' => 'テスト書籍',
+            'author' => 'テスト著者',
+            'published_date' => '2026-11-11',
+            'isbn' => '9999888877711',
+            'description' => 'テストの説明',
+        ]);
+
+        $this->assertDatabaseHas('book_genre', [
+            'book_id' => $book->id,
+            'genre_id' => $genre->id,
+        ]);
+
+    }
+
+    /** @test */
+    public function ユーザーは不正な入力で書籍を更新はできない(): void
+    {
+        // Arrange
+        $this->seed();
+        $user = User::first();
+        $genre = Genre::first();
+
+        $book = Book::create([
+            'user_id' => $user->id,
+            'title' => 'テスト書籍',
+            'author' => 'テスト著者',
+            'published_date' => '2026-11-11',
+            'isbn' => '9999888877711',
+            'description' => 'テストの説明',
+        ]);
+
+        $book->genres()->attach($genre->id);
+
+        $data = [
+            'title' => '',
+            'author' => '更新著者',
+            'published_date' => '2026-1-10',
+            'isbn' => '2222333344445',
+            'genres' => [$genre->id],
+            'description' => '更新説明',
+        ];
+
+        // Act
+        $response = $this->actingAs($user)->put(route('books.update', $book), $data);
+
+        // Assert
+        $response->assertSessionHasErrors('title');
+        $this->assertDatabaseMissing('books', [
+            'title' => '更新書籍',
+            'author' => '更新著者',
+            'published_date' => '2026-1-10',
+            'isbn' => '2222333344445',
+            'description' => '更新説明',
+        ]);
+
+        $this->assertDatabaseHas('books', [
+            'user_id' => $user->id,
+            'title' => 'テスト書籍',
+            'author' => 'テスト著者',
+            'published_date' => '2026-11-11',
+            'isbn' => '9999888877711',
+            'description' => 'テストの説明',
+        ]);
+
+        $this->assertDatabaseHas('book_genre', [
+            'book_id' => $book->id,
+            'genre_id' => $genre->id,
+        ]);
+
+    }
+
+    /** @test */
+    public function ユーザーは自身で登録した書籍を削除できる(): void
+    {
+        // Arrange
+        $this->seed();
+        $user = User::first();
+        $genre = Genre::first();
+
+        $book = Book::create([
+            'user_id' => $user->id,
+            'title' => 'テスト書籍',
+            'author' => 'テスト著者',
+            'published_date' => '2026-11-11',
+            'isbn' => '9999888877711',
+            'description' => 'テストの説明',
+        ]);
+
+        $book->genres()->attach($genre->id);
+
+        // Act
+        $response = $this->actingAs($user)->delete(route('books.destroy', $book));
+
+        // Assert
+        $response->assertRedirect(route('books.index'));
+        $this->assertDatabaseMissing('books', [
+            'user_id' => $user->id,
+            'title' => 'テスト書籍',
+            'author' => 'テスト著者',
+            'published_date' => '2026-11-11',
+            'isbn' => '9999888877711',
+            'description' => 'テストの説明',
+        ]);
+
+        $this->assertDatabaseMissing('book_genre', [
+            'book_id' => $book->id,
+            'genre_id' => $genre->id,
+        ]);
+
+    }
+
+    /** @test */
+    public function 自身で登録した書籍以外は削除できない(): void
+    {
+        // Arrange
+        $this->seed();
+        $user1 = User::first();
+        $user2 = User::create([
+            'name' => 'テストユーザー',
+            'email' => 'test@example.com',
+            'password' => bcrypt('password'),
+        ]);
+
+        $genre = Genre::first();
+
+        $book = Book::create([
+            'user_id' => $user1->id,
+            'title' => 'テスト書籍',
+            'author' => 'テスト著者',
+            'published_date' => '2026-11-11',
+            'isbn' => '9999888877711',
+            'description' => 'テストの説明',
+        ]);
+
+        $book->genres()->attach($genre->id);
+
+        // Act
+        $response = $this->actingAs($user2)->delete(route('books.destroy', $book));
+
+        // Assert
+        $response->assertForbidden();
+        $this->assertDatabaseHas('books', [
+            'user_id' => $user1->id,
+            'title' => 'テスト書籍',
+            'author' => 'テスト著者',
+            'published_date' => '2026-11-11',
+            'isbn' => '9999888877711',
+            'description' => 'テストの説明',
+        ]);
+
+        $this->assertDatabaseHas('book_genre', [
+            'book_id' => $book->id,
+            'genre_id' => $genre->id,
+        ]);
+
+    }
+
     /**
      * 今後実装する予定のテスト
-     * 正しい入力で更新ができるか
-     * 不正な入力では更新できない
      * ユーザーは自分の登録した書籍を削除できる
      * ユーザーは自分の登録した書籍以外は削除できない
      */

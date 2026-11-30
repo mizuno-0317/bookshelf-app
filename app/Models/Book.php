@@ -22,7 +22,7 @@ class Book extends Model
     ];
 
     protected $casts = [
-        'published_date' => 'datetime',
+        'published_date' => 'date:Y-m-d',
     ];
 
     /** 書籍が属するお気に入り登録ユーザーを取得する */
