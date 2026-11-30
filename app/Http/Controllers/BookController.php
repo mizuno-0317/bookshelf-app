@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreBookRequest;
+use App\Http\Requests\UpdateBookRequest;
 use App\Models\Book;
 use App\Models\Genre;
 
@@ -39,8 +40,8 @@ class BookController extends Controller
         $validated = $request->validated();
 
         // ジャンルIDを取得し、データから除外する
-        $genreIds = $validated['genre_ids'];
-        unset($validated['genre_ids']);
+        $genreIds = $validated['genres'];
+        unset($validated['genres']);
 
         // ログインユーザーを紐づけて、書籍を登録する
         $book = $request->user()->books()->create($validated);
@@ -63,23 +64,25 @@ class BookController extends Controller
     /**
      * 編集画面の表示.
      */
-    public function edit(Book $id)
+    public function edit(Book $book)
     {
         $this->authorize('edit', $book);
+        $genres = Genre::all();
 
-        return view('edit.books', compact('book'));
+        return view('books.edit', compact('book', 'genres'));
+
     }
 
     /**
      * 書籍更新
      */
-    public function update(UpdateRequest $request, Book $book)
+    public function update(UpdateBookRequest $request, Book $book)
     {
         $this->authorize('update', $book);
         $validated = $request->validated();
 
-        $genreIds = $validated['genre_ids'];
-        unset($validated['genre_ids']);
+        $genreIds = $validated['genres'];
+        unset($validated['genres']);
 
         $book->update($validated);
         $book->genres()->sync($genreIds);
@@ -96,6 +99,6 @@ class BookController extends Controller
         $this->authorize('delete', $book);
         $book->delete();
 
-        return redirect->route('books.index');
+        return redirect(route('books.index'));
     }
 }
