@@ -21,7 +21,7 @@ class FavoriteControllerTest extends TestCase
         $this->seed();
 
         $user = User::first();
-        $book = $user->favorites()->first();
+        $book = $user->favoriteBooks()->first();
 
         // Act
         $response = $this->actingAs($user)->get(route('favorites.index'));
@@ -46,7 +46,7 @@ class FavoriteControllerTest extends TestCase
         $user = User::first();
         $books = Book::all();
 
-        $user->favorites()->attach($books->pluck('id'));
+        $user->favoriteBooks()->attach($books->pluck('id'));
 
         // Act
         $response = $this->actingAs($user)->get(route('favorites.index'));
@@ -71,15 +71,15 @@ class FavoriteControllerTest extends TestCase
         $user = User::first();
         $books = Book::orderBy('id')->take(3)->get();
 
-        $user->favorites()->attach($books[0]->id, [
+        $user->favoriteBooks()->attach($books[0]->id, [
             'created_at' => now()->subMinutes(2),
         ]);
 
-        $user->favorites()->attach($books[1]->id, [
+        $user->favoriteBooks()->attach($books[1]->id, [
             'created_at' => now()->subMinute(),
         ]);
 
-        $user->favorites()->attach($books[2]->id, [
+        $user->favoriteBooks()->attach($books[2]->id, [
             'created_at' => now(),
         ]);
 
@@ -164,7 +164,7 @@ class FavoriteControllerTest extends TestCase
 
         $user = User::first();
         $book = Book::first();
-        $user->favorites()->attach($book->id);
+        $user->favoriteBooks()->attach($book->id);
 
         // Act
         $response = $this->actingAs($user)->post(route('favorites.toggle', $book));
@@ -189,7 +189,7 @@ class FavoriteControllerTest extends TestCase
 
         $user = User::first();
         $book = Book::first();
-        $user->favorites()->attach($book->id);
+        $user->favoriteBooks()->attach($book->id);
 
         // Act
         $response = $this->post(route('favorites.toggle', $book));
