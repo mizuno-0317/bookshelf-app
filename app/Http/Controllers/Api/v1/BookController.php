@@ -94,7 +94,7 @@ class BookController extends Controller
     {
         $validated = $request->validated();
 
-        $genreIds = $validated['genre_ids'];
+        $genreIds = $validated['genres'];
         unset($validated['genres']);
 
         $book->update($validated);

@@ -27,7 +27,7 @@ class Handler extends ExceptionHandler
         $this->renderable(function (NotFoundHttpException $e, Request $request) {
             if ($request->is('api/*')) {
                 return response()->json([
-                    'errors' => 'お問い合わせが見つかりませんでした',
+                    'errors' => '書籍が見つかりませんでした',
                 ], 404);
             }
         });

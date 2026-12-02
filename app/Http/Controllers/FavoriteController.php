@@ -9,7 +9,7 @@ class FavoriteController extends Controller
     public function index()
     {
         $books = auth()->user()
-            ->favorites()
+            ->favoriteBooks()
             ->withAvg('reviews', 'rating')
             ->orderByPivot('created_at', 'desc')
             ->simplePaginate(10);
@@ -19,7 +19,7 @@ class FavoriteController extends Controller
 
     public function toggle(Book $book)
     {
-        auth()->user()->favorites()->toggle($book->id);
+        auth()->user()->favoriteBooks()->toggle($book->id);
 
         return back();
     }
