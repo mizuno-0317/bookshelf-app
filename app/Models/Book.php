@@ -48,4 +48,10 @@ class Book extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    /** この書籍が登録されている読書計画を取得する */
+    public function readingPlans(): HasMany
+    {
+        return $this->hasMany(ReadingPlan::class);
+    }
 }
