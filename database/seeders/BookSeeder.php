@@ -14,8 +14,8 @@ class BookSeeder extends Seeder
      */
     public function run(): void
     {
-        // 登録者を取得
-        $user = User::first();
+        // ユーザー情報を取得
+        $users = User::all();
 
         // ジャンル一覧を取得し、ジャンル名をキーにする
         $genres = Genre::all()->keyBy('name');
@@ -39,9 +39,9 @@ class BookSeeder extends Seeder
             ],
             [
                 'title' => 'リーダブルコード',
-                'author' => 'Dustin Boswell ',
+                'author' => 'Dustin Boswell',
                 'published_date' => '2012-06-23',
-                'isbn' => '9784873115658 ',
+                'isbn' => '9784873115658',
                 'genres' => ['技術書'],
                 'description' => 'リーダーシップについて書かれた書籍',
             ],
@@ -49,7 +49,7 @@ class BookSeeder extends Seeder
                 'title' => '７つの習慣',
                 'author' => 'スティーブン・R・コヴィー',
                 'published_date' => '2013-08-30',
-                'isbn' => '9784863940246 ',
+                'isbn' => '9784863940246',
                 'genres' => ['ビジネス', '自己啓発'],
                 'description' => 'ビジネスマンがやるべき７つの習慣について解説したもの',
             ],
@@ -78,7 +78,7 @@ class BookSeeder extends Seeder
                 'description' => '美しいコードを書くため、コーディングを学び始めた方に読んでほしい一冊。',
             ],
             [
-                'title' => ' 嫌われる勇気',
+                'title' => '嫌われる勇気',
                 'author' => '岸見一郎・古賀史健',
                 'published_date' => '2013-12-13',
                 'isbn' => '9784478025819',
@@ -102,7 +102,7 @@ class BookSeeder extends Seeder
                 'description' => 'ビジネス科学書です',
             ],
             [
-                'title' => ' コンテナ物語 ',
+                'title' => 'コンテナ物語',
                 'author' => 'マルク・レビンソン',
                 'published_date' => '2007-01-18',
                 'isbn' => '9784822251468',
@@ -116,7 +116,7 @@ class BookSeeder extends Seeder
             $book = Book::firstOrCreate(
                 ['isbn' => $data['isbn']],
                 [
-                    'user_id' => $user->id,
+                    'user_id' => $users->random()->id,
                     'title' => $data['title'],
                     'author' => $data['author'],
                     'published_date' => $data['published_date'],

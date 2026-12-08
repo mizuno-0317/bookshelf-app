@@ -23,7 +23,7 @@ class UpdateBookRequest extends FormRequest
         return [
             'title' => 'required|string|max:255',
             'author' => 'required|string|max:255',
-            'published_date' => 'required|string|date',
+            'published_date' => 'nullable|string|date',
             'description' => 'nullable|string',
             'image_url' => 'nullable|url|max:255',
             'isbn' => [
