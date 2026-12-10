@@ -9,13 +9,15 @@ use App\Http\Requests\UpdateBookRequest;
 use App\Http\Resources\Api\V1\BookDetailResource;
 use App\Http\Resources\Api\V1\BookResource;
 use App\Models\Book;
-use App\Models\User;
 
 class BookController extends Controller
 {
     /**
-     * 書籍一覧表示
-     **/
+     * 書籍一覧を表示する
+     *
+     * @param  IndexBookRequest  $request  検索条件
+     * @return BookResource 書籍一覧リソース
+     */
     public function index(IndexBookRequest $request)
     {
 
@@ -50,6 +52,9 @@ class BookController extends Controller
 
     /**
      * 書籍詳細表示
+     *
+     * @param  Book  $book  対象の書籍
+     * @return BookDetailResource
      */
     public function show(Book $book)
     {
@@ -60,11 +65,14 @@ class BookController extends Controller
 
     /**
      * 書籍新規登録
+     *
+     * @param  StoreBookRequest  $request  登録内容
+     * @return JsonResponse
      */
     public function store(StoreBookRequest $request)
     {
         // API登録用ユーザーを取得
-        $user = User::where('email', 'takahashi@example.com')->firstOrFail();
+        $user = $request->user();
 
         // バリデーション済みのデータを取得
         $validated = $request->validated();
@@ -89,9 +97,14 @@ class BookController extends Controller
 
     /**
      * 書籍更新
+     *
+     * @param  Book  $book  対象の書籍
+     * @param  UpdateBookRequest  $request  更新内容
+     * @return BookDetailResource
      */
     public function update(UpdateBookRequest $request, Book $book)
     {
+        $this->authorize('update', $book);
         $validated = $request->validated();
 
         $genreIds = $validated['genres'];
@@ -107,10 +120,14 @@ class BookController extends Controller
     }
 
     /**
-     * 書籍の削除.
+     * 書籍を削除する
+     *
+     * @param  Book  $book  削除対象の書籍
+     * @return \Illuminate\Http\JsonResponse
      */
     public function destroy(Book $book)
     {
+        $this->authorize('delete', $book);
         $book->delete();
 
         return response()->json(null, 204);

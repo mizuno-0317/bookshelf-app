@@ -9,7 +9,11 @@ use Illuminate\Auth\Access\Response;
 class BookPolicy
 {
     /**
-     * 書籍詳細の編集について
+     * 書籍詳細の編集権限を判定する
+     *
+     * @param  User  $user  ログインユーザー
+     * @param  Book  $book  対象の書籍
+     * @return Response 認可結果
      */
     public function edit(User $user, Book $book): Response
     {
@@ -19,7 +23,11 @@ class BookPolicy
     }
 
     /**
-     * 書籍詳細の更新について
+     * 書籍の更新権限を判定する
+     *
+     * @param  User  $user  ログインユーザー
+     * @param  Book  $book  対象の書籍
+     * @return Response 認可結果
      */
     public function update(User $user, Book $book): Response
     {
@@ -29,7 +37,11 @@ class BookPolicy
     }
 
     /**
-     * 書籍詳細の削除について
+     * 書籍の削除権限を判定する
+     *
+     * @param  User  $user  ログインユーザー
+     * @param  Book  $book  対象の書籍
+     * @return Response 認可結果
      */
     public function delete(User $user, Book $book): Response
     {
