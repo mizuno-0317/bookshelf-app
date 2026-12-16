@@ -25,6 +25,9 @@ Route::get('/', function () {
 
 Route::middleware('auth')->group(function () {
     Route::get('/books/create', [BookController::class, 'create'])->name('books.create');
+    // ISBN検索
+    Route::get('/books/isbn/{isbn}', [BookController::class, 'searchByIsbn'])
+        ->name('books.isbn');
     Route::get('/books/{book}/edit', [BookController::class, 'edit'])->name('books.edit');
     Route::post('/books', [BookController::class, 'store'])->name('books.store');
     Route::put('/books/{book}', [BookController::class, 'update'])->name('books.update');
@@ -42,3 +45,18 @@ Route::middleware('auth')->group(function () {
 Route::get('/books', [BookController::class, 'index'])->name('books.index');
 Route::get('/books/{book}', [BookController::class, 'show'])->name('books.show');
 Route::get('/ranking', [RankingController::class, 'index'])->name('ranking.index');
+
+// レポート機能仮ルート
+Route::get('/reports', function () {
+    return 'レポート機能は現在実装中です';
+})->name('reports.index');
+
+// 読書計画機能仮ルート
+Route::get('/reading-plans', function () {
+    return '読書計画機能は現在実装中です';
+})->name('reading-plans.index');
+
+// 通知機能仮ルート
+Route::get('/notifications', function () {
+    return '通知機能は現在実装中です';
+})->name('notifications.index');
