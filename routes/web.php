@@ -41,7 +41,7 @@ Route::middleware('auth')->group(function () {
     Route::post('books/{book}/favorites', [FavoriteController::class, 'toggle'])->name('favorites.toggle');
     Route::post('reviews/{review}/like', [ReviewLikeController::class, 'toggle'])->name('reviews.like');
     Route::resource('genres', GenreController::class);
-    // レポート機能仮ルート
+    // レポート機能ルート
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
 
 });
