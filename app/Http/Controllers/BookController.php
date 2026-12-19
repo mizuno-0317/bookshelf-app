@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\IsbnSearchRequest;
 use App\Http\Requests\StoreBookRequest;
 use App\Http\Requests\UpdateBookRequest;
 use App\Models\Book;
@@ -104,8 +105,10 @@ class BookController extends Controller
      *
      * @param  string  $isbn  ISBN番号
      */
-    public function searchByIsbn(string $isbn): JsonResponse
+    public function searchByIsbn(IsbnSearchRequest $request): JsonResponse
     {
+        $isbn = $request->route('isbn');
+
         // Google Books APIにISBNを渡して検索する
         $response = Http::get('https://www.googleapis.com/books/v1/volumes', [
             'q' => 'isbn:'.$isbn,
