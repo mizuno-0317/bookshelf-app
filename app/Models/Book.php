@@ -44,7 +44,7 @@ class Book extends Model
     }
 
     /** 書籍を登録したユーザー情報を取得する */
-    public function users(): belongsTo
+    public function users(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
