@@ -4,6 +4,7 @@ use App\Http\Controllers\BookController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\GenreController;
 use App\Http\Controllers\RankingController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ReviewLikeController;
 use Illuminate\Support\Facades\Route;
@@ -40,16 +41,14 @@ Route::middleware('auth')->group(function () {
     Route::post('books/{book}/favorites', [FavoriteController::class, 'toggle'])->name('favorites.toggle');
     Route::post('reviews/{review}/like', [ReviewLikeController::class, 'toggle'])->name('reviews.like');
     Route::resource('genres', GenreController::class);
+    // レポート機能仮ルート
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+
 });
 
 Route::get('/books', [BookController::class, 'index'])->name('books.index');
 Route::get('/books/{book}', [BookController::class, 'show'])->name('books.show');
 Route::get('/ranking', [RankingController::class, 'index'])->name('ranking.index');
-
-// レポート機能仮ルート
-Route::get('/reports', function () {
-    return 'レポート機能は現在実装中です';
-})->name('reports.index');
 
 // 読書計画機能仮ルート
 Route::get('/reading-plans', function () {
