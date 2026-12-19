@@ -15,7 +15,7 @@ class BookApiTest extends TestCase
     /**
      * @test
      * 書籍一覧を取得することができ、
-     * 10件ずつページねーとされる
+     * 10件ずつページネートされる
      */
     public function 書籍一覧を取得することができ、10件ずつページネートされる(): void
     {
@@ -38,7 +38,7 @@ class BookApiTest extends TestCase
     {
         // Arrange
         $this->seed();
-        $user = User::where('email', 'takahashi@example.com')->firstOrFail();
+        $user = User::first();
         $genre = Genre::first();
 
         $book1 = Book::create([
@@ -83,7 +83,7 @@ class BookApiTest extends TestCase
     {
         // Arrange
         $this->seed();
-        $user = User::where('email', 'takahashi@example.com')->firstOrFail();
+        $user = User::first();
         $genre1 = Genre::create([
             'name' => 'テストジャンル1',
         ]);
