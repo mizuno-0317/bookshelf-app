@@ -905,7 +905,7 @@ class BookControllerTest extends TestCase
      *
      * @test
      */
-    public function isb_nで書籍情報を取得できる(): void
+    public function ISBNで書籍情報を取得できる(): void
     {
         // ログイン状態にする
         $this->actingAs(User::factory()->create());
@@ -952,7 +952,7 @@ class BookControllerTest extends TestCase
      *
      * @test
      */
-    public function isb_nの桁数が足りない場合はエラーになる(): void
+    public function ISBNの桁数が足りない場合はエラーになる(): void
     {
         // Arrange
         $user = User::factory()->create();
@@ -965,20 +965,6 @@ class BookControllerTest extends TestCase
         $response->assertSessionHasErrors([
             'isbn' => 'ISBNは13桁で入力してください',
         ]);
-
-    }
-
-    /**
-     * 書籍情報の一部が存在しない場合
-     *
-     * @test
-     */
-    public function 書籍情報の一部が存在しない場合(): void
-    {
-
-        // Arrange
-        // Act
-        // Assert
 
     }
 
@@ -1010,16 +996,4 @@ class BookControllerTest extends TestCase
 
     }
 
-    /**
-     * Google Books APIとの通信に失敗した場合
-     *
-     * @test
-     */
-    public function google_books_ap_iとの通信に失敗した場合(): void
-    {
-        // Arrange
-        // Act
-        // Assert
-
-    }
 }
