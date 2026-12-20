@@ -12,6 +12,7 @@ class ReadingPlan extends Model
     use HasFactory;
 
     protected $fillable = [
+        'user_id',
         'book_id',
         'target_date',
         'status',
