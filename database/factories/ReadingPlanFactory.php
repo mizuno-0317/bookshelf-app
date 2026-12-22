@@ -24,7 +24,7 @@ class ReadingPlanFactory extends Factory
 
             'target_date' => fake()->dateTimeBetween('now', '+30 days'),
             'status' => $status,
-            'completed_at' => $status === ReadingPlanStatus::COMPLETED
+            'completed_at' => $status === ReadingPlanStatus::Completed
                 ? fake()->dateTimeBetween('-30 days', 'now')
                 : null,
         ];
