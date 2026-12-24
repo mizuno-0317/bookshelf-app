@@ -1,66 +1,159 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# BookShelf（書籍レビューアプリ）
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 1. アプリケーション概要
 
-## About Laravel
+BookShelfは、書籍の登録・検索・レビュー投稿などを行う書籍レビューアプリケーションです。
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+読んだ本の記録や読書計画の管理、読書状況のレポート確認など、読書をサポートする機能を提供します。
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 2. 使用技術
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| 分類 | 技術 |
+|---|---|
+| バックエンド | PHP 8.5 / Laravel 10.50.3 |
+| 認証 | Laravel Fortify / Laravel Sanctum |
+| データベース | MySQL 8.4 |
+| フロントエンド | JavaScript / Alpine.js 3 |
+| CSS | Tailwind CSS 3 |
+| ビルドツール | Vite 5 |
+| 開発環境 | Docker / Laravel Sail |
+| テスト | PHPUnit |
+| コード整形 | Laravel Pint |
+| 外部API | Google Books API |
 
-## Learning Laravel
+## 3. 主な機能
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### ユーザー機能
+- ユーザー登録・ログイン・ログアウト
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### 書籍管理機能
+- 書籍の登録・一覧表示・詳細表示・編集・削除
+- ISBNによる書籍検索（Google Books API）
+- キーワード検索・ジャンル検索
+- 書籍のジャンル別管理
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### レビュー機能
+- 書籍へのレビュー投稿・編集
+- 星評価
+- レビューへのいいね
+- お気に入り登録
+- 書籍ランキング
 
-## Laravel Sponsors
+### 読書計画・通知機能
+- 読書計画の作成・編集・削除
+- 読書完了の管理
+- 読書計画に関するリマインダー通知
+- 通知一覧・既読管理
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### レポート機能
+- 読書状況の集計
+- 評価分布の表示
+- 高評価書籍の表示
+- ジャンル別評価の表示
 
-### Premium Partners
+### API機能
+- 書籍情報の取得・登録・更新・削除
+- APIログイン・ログアウト
+- Laravel Sanctumによる認証
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+## 4. 環境構築手順
 
-## Contributing
+### 前提条件
+- Git
+- Docker Desktop
+- Docker Compose
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### ① リポジトリをクローン
 
-## Code of Conduct
+```bash
+git clone https://github.com/mizuno-0317/bookshelf-app.git
+cd bookshelf-app
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### ② 環境設定ファイルを作成
 
-## Security Vulnerabilities
+```bash
+cp .env.example .env
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### ③ Composerパッケージをインストール
 
-## License
+初回はvendorディレクトリが存在しないため、Dockerを利用してComposerを実行します。
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+docker run --rm \
+  -u "$(id -u):$(id -g)" \
+  -v "$(pwd):/app" \
+  -w /app \
+  composer:2 \
+  install
+```
+
+### ④ Dockerコンテナを起動
+
+```bash
+./vendor/bin/sail up -d
+```
+
+### ⑤ アプリケーションキーを生成
+
+```bash
+./vendor/bin/sail artisan key:generate
+```
+
+### ⑥ データベースを構築
+
+```bash
+./vendor/bin/sail artisan migrate
+```
+
+### ⑦ フロントエンドのパッケージをインストール
+
+```bash
+./vendor/bin/sail npm install
+```
+
+### ⑧ フロントエンドをビルド
+
+```bash
+./vendor/bin/sail npm run build
+```
+
+### ⑨ アプリケーションにアクセス
+
+ブラウザで以下のURLにアクセスします。
+
+- アプリケーション：http://localhost
+- phpMyAdmin：http://localhost:8080
+
+## 5. Google Books APIの設定
+
+ISBN検索機能を利用するには、Google Books APIのAPIキーが必要です。
+
+1. Google Cloud Consoleにアクセスします。
+2. プロジェクトを作成します。
+3. Google Books APIを有効にします。
+4. APIキーを取得します。
+5. `.env` の `GOOGLE_BOOKS_API_KEY` に取得したキーを設定します。
+
+```env
+GOOGLE_BOOKS_API_KEY=取得したAPIキー
+```
+
+APIキーは公開せず、GitHubなどにアップロードしないでください。
+
+## 6. テスト実行方法
+
+以下のコマンドでテスト全体を実行できます。
+
+```bash
+./vendor/bin/sail artisan test
+```
+
+## 7. アプリケーションの停止
+
+Dockerコンテナを停止する場合は、以下のコマンドを実行します。
+
+```bash
+./vendor/bin/sail down
+```
