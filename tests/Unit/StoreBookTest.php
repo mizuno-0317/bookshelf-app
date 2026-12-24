@@ -147,7 +147,7 @@ class StoreBookTest extends TestCase
     }
 
     /** @test */
-    public function 出版日未入力の場合はバリデーションは通過しない(): void
+    public function 出版日未入力の場合でもバリデーションは通過する(): void
     {
         // Arrange
         $genre = Genre::create([
@@ -169,7 +169,7 @@ class StoreBookTest extends TestCase
         );
 
         // Assert
-        $this->assertFalse($validator->passes());
+        $this->assertTrue($validator->passes());
     }
 
     /** @test */

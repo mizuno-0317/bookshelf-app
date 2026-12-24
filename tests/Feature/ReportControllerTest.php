@@ -102,7 +102,7 @@ class ReportControllerTest extends TestCase
             ->for($user)
             ->for($book1)
             ->create([
-                'status' => ReadingPlanStatus::COMPLETED,
+                'status' => ReadingPlanStatus::Completed,
                 'completed_at' => now(),
             ]);
 
@@ -110,7 +110,7 @@ class ReportControllerTest extends TestCase
             ->for($user)
             ->for($book2)
             ->create([
-                'status' => ReadingPlanStatus::COMPLETED,
+                'status' => ReadingPlanStatus::Completed,
                 'completed_at' => now(),
             ]);
 
