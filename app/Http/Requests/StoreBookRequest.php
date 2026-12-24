@@ -38,7 +38,6 @@ class StoreBookRequest extends FormRequest
             'title.required' => 'タイトルを入力してください',
             'author.required' => '著者を入力してください',
             'isbn.regex' => 'ISBN番号の入力が正しくありません',
-            'published_date.required' => '出版日を入力してください',
             'published_date.date' => '日付の入力が正しくありません',
             'image_url.url' => 'URLで入力してください',
             'genres.required' => 'ジャンルを選択してください',
